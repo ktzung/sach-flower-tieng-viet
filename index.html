@@ -340,10 +340,15 @@ details.more > :last-child{margin-bottom:14px}
 #to-top.show{display:grid}
 
 /* ---------- Chế độ đọc: nút lật, điều hướng nổi theo mục, đọc tiếp ---------- */
-.mode-btn{font-size:.72rem;letter-spacing:-.01em;line-height:1}
+.mode-btn{width:auto;min-width:36px;padding:0 10px;white-space:nowrap;font-size:.72rem;letter-spacing:-.01em;line-height:1}
 .mode-btn.on{background:var(--green);border-color:var(--green);color:#fff}
 html[data-theme="dark"] .mode-btn.on{color:#0b1410}
 .mode-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#rd-sheet-wrap{position:fixed;left:0;right:0;top:var(--topbar-h);bottom:0;z-index:47;perspective:2200px;perspective-origin:0% 50%;pointer-events:none;overflow:hidden;display:none}
+html.rd-flip #rd-sheet-wrap{display:block}
+#rd-sheet{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.11),rgba(0,0,0,0) 10%,rgba(0,0,0,0) 92%,rgba(0,0,0,.06)),var(--bg);border-right:1px solid var(--line-2);box-shadow:14px 0 36px rgba(0,0,0,.20);transform-origin:left center;opacity:0;will-change:transform,opacity}
+#rd-tip{position:fixed;left:50%;bottom:26px;z-index:48;max-width:calc(100vw - 24px);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:var(--sans);font-size:.78rem;font-weight:600;line-height:1.35;text-align:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease}
+#rd-tip.show{opacity:1;transform:translate(-50%,0)}
 #rd-nav{position:fixed;right:18px;bottom:70px;z-index:46;display:none;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);box-shadow:var(--shadow);font-family:var(--sans);color:var(--ink)}
 #rd-nav.show{display:flex}
 #rd-nav button{appearance:none;border:0;background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -387,6 +392,8 @@ html[data-theme="dark"] .mode-btn.on{color:#0b1410}
   .chapter-nav a{max-width:none}
   .fs-group{display:none}
   .topbar .icon-btn{width:44px;height:44px}
+  .topbar .mode-btn{width:auto;min-width:44px;padding:0 10px;font-size:.76rem}
+  #rd-tip{bottom:134px;font-size:.76rem}
   #rd-nav{right:12px;bottom:68px}
   #rd-nav button{width:44px;height:44px}
   #rd-pos{min-width:60px;font-size:.78rem}
@@ -433,7 +440,7 @@ details.more summary{cursor:pointer;font-weight:650;font-size:.86rem;color:var(-
 .clone-cover{display:inline-block;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;font-family:var(--mono);font-size:.66rem;color:var(--muted);background:var(--bg);margin-right:10px;vertical-align:top;line-height:1.35}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel-2:#f3f3f3;--ink:#111;--ink-2:#333;--muted:#555;--line:#ccc;--line-2:#aaa;--green:#14532d;--green-soft:#eef7f0;--amber:#9a5b00;--amber-soft:#fdf3e2;--code-bg:#f6f6f6;--code-ink:#111;--code-head:#e9e9e9;--code-dim:#666}
-  .topbar,.sidebar,.scrim,#to-top,#rd-nav,.progress,.chapter-nav,.copy-btn,.tab-btns,.resume-cover{display:none !important}
+  .topbar,.sidebar,.scrim,#to-top,#rd-nav,#rd-sheet-wrap,#rd-tip,.progress,.chapter-nav,.copy-btn,.tab-btns,.resume-cover{display:none !important}
   .book-switch{display:none !important}
   .content{margin:0}
   .cover{min-height:auto;page-break-after:always;border:0}
@@ -519,7 +526,7 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
     <button class="icon-btn" id="btn-fs-dec" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
     <button class="icon-btn" id="btn-fs-inc" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
   </div>
-  <button class="icon-btn mode-btn" id="btn-mode" type="button" aria-pressed="false" aria-label="Chế độ đọc: cuộn liền — bấm để bật lật từng mục" title="Chế độ đọc: cuộn liền — bấm để bật lật từng mục">Cuộn</button>
+  <button class="icon-btn mode-btn" id="btn-mode" type="button" aria-pressed="false" aria-label="Chế độ đọc: cuộn liền — bấm để bật lật trang" title="Chế độ đọc: cuộn liền — bấm để bật lật trang">Lật trang</button>
   <button class="icon-btn" id="btn-theme" aria-label="Đổi sáng/tối" title="Đổi sáng/tối">
     <svg id="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
   </button>
@@ -38715,6 +38722,8 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   <span id="rd-pos">—</span>
   <button type="button" id="rd-next" aria-label="Mục sau" title="Mục sau (→)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
 </nav>
+<div id="rd-sheet-wrap" aria-hidden="true"><div id="rd-sheet"></div></div>
+<div id="rd-tip" role="status" aria-live="polite"></div>
 <script>
 (function () {
   'use strict';
@@ -42301,9 +42310,10 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   /* ================= Chế độ đọc thông minh: lật mục, điều hướng nổi, đọc tiếp ================= */
   var RD_MODE_KEY = 'flwr-rdmode', RD_POS_KEY = 'flwr-last', RD_OFFSET = 70;
   var rdFlip = false, rdStops = [], rdBase = {}, rdBook = null, rdCur = -1, rdUser = false;
-  var rdSubEntry = null, rdSubIdx = -2, rdSaveTimer = 0;
+  var rdSubEntry = null, rdSubIdx = -2, rdSaveTimer = 0, rdTipTimer = 0;
   var rdNav = $('#rd-nav'), rdPosEl = $('#rd-pos'), rdPrevBtn = $('#rd-prev'), rdNextBtn = $('#rd-next');
   var btnMode = $('#btn-mode'), rdResume = $('#resume'), rdResumeLabel = $('#resume-label');
+  var rdSheet = $('#rd-sheet'), rdTip = $('#rd-tip');
 
   function rdLoadPos() {
     try {
@@ -42367,24 +42377,69 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   function rdStep(dir) {
     rdEnsureStops();
     if (!rdStops.length) return;
-    if (rdCur < 0) { rdJump(0); return; }
+    if (rdCur < 0) { rdJump(0); rdTurnSheet(dir); return; }
     var ni = Math.max(0, Math.min(rdStops.length - 1, rdCur + (dir > 0 ? 1 : -1)));
-    if (ni !== rdCur) rdJump(ni);
+    if (ni !== rdCur) { rdJump(ni); rdTurnSheet(dir); }
+  }
+  /* Mỗi trang đọc là một màn hình nội dung: các trang trong cùng mục cách nhau 0,86 chiều cao màn hình */
+  function rdPageStep() { return Math.round((window.innerHeight || 700) * 0.86); }
+  function rdStopPages(i) {
+    var s = rdStops[i], vh = window.innerHeight || 700;
+    var y0 = rdAlignedTop(s.el);
+    var docH = document.documentElement.scrollHeight;
+    var nextTop = (i + 1 < rdStops.length) ? rdAlignedTop(rdStops[i + 1].el) : docH;
+    var maxY = Math.max(0, docH - vh);
+    var step = rdPageStep(), pages = [y0], k = 1;
+    if (y0 < maxY && y0 + vh < nextTop - 6) {
+      while (k < 400) {
+        var y = Math.min(maxY, y0 + k * step);
+        pages.push(y);
+        if (y + vh >= nextTop - 6 || y >= maxY) break;
+        k++;
+      }
+    }
+    return pages;
+  }
+  function rdNearestPage(pages, y) {
+    var idx = 0, best = Infinity;
+    for (var k = 0; k < pages.length; k++) { var d = Math.abs(pages[k] - y); if (d < best) { best = d; idx = k; } }
+    return idx;
+  }
+  /* Hiệu ứng lật tờ giấy: lá trang gập quanh gáy bên trái, để lộ trang mới bên dưới */
+  function rdTurnSheet(dir) {
+    if (!rdFlip || !rdSheet || !rdSheet.animate) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      rdSheet.getAnimations().forEach(function (a) { a.cancel(); });
+      var back = dir < 0;
+      var frames = back
+        ? [{ transform: 'rotateY(-104deg)', opacity: 0 }, { transform: 'rotateY(-90deg)', opacity: .92, offset: .12 }, { transform: 'rotateY(-40deg)', opacity: 1, offset: .5 }, { transform: 'rotateY(-4deg)', opacity: 1, offset: .86 }, { transform: 'rotateY(0deg)', opacity: 1, offset: .94 }, { transform: 'rotateY(0deg)', opacity: 0 }]
+        : [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-34deg)', opacity: 1, offset: .1 }, { transform: 'rotateY(-86deg)', opacity: .96, offset: .55 }, { transform: 'rotateY(-104deg)', opacity: 0 }];
+      var a = rdSheet.animate(frames, { duration: back ? 360 : 380, easing: 'cubic-bezier(.2,.5,.35,1)', fill: 'both' });
+      a.onfinish = function () { try { a.cancel(); } catch (e) {} };
+    } catch (e) {}
+  }
+  function rdShowTip() {
+    if (!rdTip) return;
+    rdTip.textContent = 'Lật trang: lăn chuột, Space / PageDown hoặc → để sang trang · ← để lùi trang';
+    rdTip.classList.add('show');
+    clearTimeout(rdTipTimer);
+    rdTipTimer = setTimeout(function () { rdTip.classList.remove('show'); }, 3800);
   }
   function rdPage(dir) {
     rdEnsureStops();
     if (!rdStops.length) return;
-    if (rdCur < 0) { rdJump(0); return; }
+    if (rdCur < 0) { rdJump(0); rdTurnSheet(dir); return; }
     var y = window.scrollY || window.pageYOffset || 0;
-    var vh = window.innerHeight || 700;
-    var curTop = rdAlignedTop(rdStops[rdCur].el);
+    var pages = rdStopPages(rdCur);
+    var idx = rdNearestPage(pages, y);
     if (dir > 0) {
-      var nextTop = (rdCur + 1 < rdStops.length) ? rdAlignedTop(rdStops[rdCur + 1].el) : document.documentElement.scrollHeight;
-      if (y + vh < nextTop - 6) rdScrollToY(y + vh * 0.86); else rdStep(1);
+      if (idx < pages.length - 1) { rdScrollToY(pages[idx + 1]); updateScrollUI(); rdTurnSheet(1); }
+      else rdStep(1);
     } else {
-      if (y > curTop + 36) rdScrollToY(Math.max(curTop, y - vh * 0.82)); else rdStep(-1);
+      if (idx > 0) { rdScrollToY(pages[idx - 1]); updateScrollUI(); rdTurnSheet(-1); }
+      else rdStep(-1);
     }
-    updateScrollUI();
   }
   function rdSaveNow() {
     if (!rdNav || rdCur < 0 || !rdStops[rdCur]) return;
@@ -42407,7 +42462,12 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     if (cur < 0) { rdNav.classList.remove('show'); return; }
     rdNav.classList.toggle('show', y > 260);
     var s = rdStops[cur];
-    if (rdPosEl) rdPosEl.textContent = s.kind === 'sub' ? ('Mục ' + (s.sub + 1) + '/' + s.total) : chapterLabel(s.ch.ch);
+    var base = s.kind === 'sub' ? ('Mục ' + (s.sub + 1) + '/' + s.total) : chapterLabel(s.ch.ch);
+    if (rdFlip) {
+      var pages = rdStopPages(cur);
+      if (pages.length > 1) base += ' · trang ' + (rdNearestPage(pages, y) + 1) + '/' + pages.length;
+    }
+    if (rdPosEl) rdPosEl.textContent = base;
     if (rdPrevBtn) rdPrevBtn.disabled = cur <= 0;
     if (rdNextBtn) rdNextBtn.disabled = cur >= rdStops.length - 1;
     var desc = chapterLabel(s.ch.ch) + ' · ' + (s.kind === 'sub' ? ('mục ' + (s.sub + 1) + '/' + s.total + ' ' + s.title) : 'đầu chương');
@@ -42503,13 +42563,15 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     if (btnMode) {
       btnMode.classList.toggle('on', rdFlip);
       btnMode.setAttribute('aria-pressed', rdFlip ? 'true' : 'false');
-      btnMode.textContent = rdFlip ? 'Lật' : 'Cuộn';
-      var tip = rdFlip ? 'Chế độ đọc: lật từng mục — ← → chuyển mục, Space/PageDown lật trang'
-        : 'Chế độ đọc: cuộn liền — bấm để bật lật từng mục';
+      btnMode.textContent = 'Lật trang';
+      var tip = rdFlip ? 'Chế độ đọc: lật trang — lăn chuột, Space / PageDown, → để sang trang; ← để lùi'
+        : 'Chế độ đọc: cuộn liền — bấm để bật lật trang';
       btnMode.title = tip;
       btnMode.setAttribute('aria-label', tip);
     }
     if (persist) { try { localStorage.setItem(RD_MODE_KEY, rdFlip ? 'flip' : 'scroll'); } catch (e) {} }
+    if (rdFlip && persist) rdShowTip();
+    if (rdNav) updateScrollUI();
   }
   function rdKey(e) {
     if (!rdFlip || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
@@ -42538,27 +42600,72 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   function rdInitSwipe() {
     var main = $('#main');
     if (!main) return;
-    var sx = 0, sy = 0, st = 0, armed = false;
+    var sx = 0, sy = 0, lx = 0, ly = 0, st = 0, armed = false, axis = 0;
+    function skip(t) {
+      return !!(t && t.closest && t.closest('pre,.table-wrap,.mathblock,.lab,input,textarea,select,a,button,summary,[contenteditable],#fig-zoom,#rd-nav,.topbar,.sidebar'));
+    }
     main.addEventListener('touchstart', function (e) {
-      armed = false;
+      armed = false; axis = 0;
       if (!rdFlip || !e.touches || e.touches.length !== 1) return;
-      var t = e.target;
-      if (t && t.closest && t.closest('pre,.table-wrap,.mathblock,.lab,input,textarea,select,a,button,summary,[contenteditable],#fig-zoom')) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); armed = true;
+      if (skip(e.target)) return;
+      sx = lx = e.touches[0].clientX; sy = ly = e.touches[0].clientY; st = Date.now(); armed = true;
     }, { passive: true });
+    main.addEventListener('touchmove', function (e) {
+      if (!armed || !e.touches || e.touches.length !== 1) return;
+      lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+      var dx = lx - sx, dy = ly - sy;
+      if (!axis && (Math.abs(dx) > 14 || Math.abs(dy) > 14)) axis = Math.abs(dy) >= Math.abs(dx) * 1.3 ? 2 : 1;
+      if (axis === 2) e.preventDefault();
+    }, { passive: false });
     main.addEventListener('touchend', function (e) {
       if (!armed) return;
       armed = false;
-      if (Date.now() - st > 800) return;
+      if (Date.now() - st > 900) return;
       var t = e.changedTouches && e.changedTouches[0];
       if (!t) return;
       var dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < 1.8 * Math.abs(dy)) return;
+      if (axis === 2 || Math.abs(dx) < 60) {
+        if (Math.abs(dy) >= 56 && Math.abs(dy) >= Math.abs(dx) * 1.3) rdPage(dy < 0 ? 1 : -1);
+        return;
+      }
+      if (Math.abs(dx) < 1.8 * Math.abs(dy)) return;
       rdStep(dx < 0 ? 1 : -1);
     }, { passive: true });
   }
+  /* Lăn chuột trong chế độ lật trang: mỗi nhịp lăn = một trang, giống lật sau từng tờ giấy */
+  function rdInitWheel() {
+    var acc = 0, lock = false, lockDir = 0, lockTimer = 0, resetTimer = 0;
+    window.addEventListener('wheel', function (e) {
+      if (!rdFlip || e.defaultPrevented || e.ctrlKey) return;
+      var fz = document.getElementById('fig-zoom');
+      if (fz && fz.classList.contains('on')) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.lab,pre,.table-wrap,.mathblock,aside,.topbar,#rd-nav,.scrim,input,textarea,select,[contenteditable=""],[contenteditable="true"],button,a,summary')) return;
+      if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) return;
+      var d = e.deltaY || 0;
+      if (!d) return;
+      if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= (window.innerHeight || 700);
+      e.preventDefault();
+      var dir = d > 0 ? 1 : -1;
+      if (lock) {
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(function () { lock = false; acc = 0; }, 170);
+        if (dir === lockDir) return;
+        lock = false; acc = 0;
+      }
+      acc += d;
+      clearTimeout(resetTimer);
+      if (Math.abs(acc) >= 30) {
+        acc = 0; lock = true; lockDir = dir;
+        clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = false; }, 170);
+        rdPage(dir);
+      } else {
+        resetTimer = setTimeout(function () { acc = 0; }, 170);
+      }
+    }, { passive: false });
+  }
   (function rdInit() {
-    if (btnMode) btnMode.addEventListener('click', function () { setRdFlip(!rdFlip, true); });
+    if (btnMode) btnMode.addEventListener('click', function () { setRdFlip(!rdFlip, true); if (btnMode.blur) btnMode.blur(); });
     if (rdPrevBtn) rdPrevBtn.addEventListener('click', function () { rdStep(-1); });
     if (rdNextBtn) rdNextBtn.addEventListener('click', function () { rdStep(1); });
     if (rdResume) rdResume.addEventListener('click', function () { rdResumeBook(activeBook); });
@@ -42581,6 +42688,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     });
     document.addEventListener('keydown', function () { rdUser = true; }, true);
     rdInitSwipe();
+    rdInitWheel();
     var saved = null;
     try { saved = localStorage.getItem(RD_MODE_KEY); } catch (e) {}
     setRdFlip(saved === 'flip', false);

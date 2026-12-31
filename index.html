@@ -339,6 +339,29 @@ details.more > :last-child{margin-bottom:14px}
 #to-top{position:fixed;right:18px;bottom:18px;z-index:45;width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;font-size:1rem;display:none;place-items:center}
 #to-top.show{display:grid}
 
+/* ---------- Chế độ đọc: nút lật, điều hướng nổi theo mục, đọc tiếp ---------- */
+.mode-btn{font-size:.72rem;letter-spacing:-.01em;line-height:1}
+.mode-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] .mode-btn.on{color:#0b1410}
+.mode-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#rd-nav{position:fixed;right:18px;bottom:70px;z-index:46;display:none;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);box-shadow:var(--shadow);font-family:var(--sans);color:var(--ink)}
+#rd-nav.show{display:flex}
+#rd-nav button{appearance:none;border:0;background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
+#rd-nav button:hover:not([disabled]){background:var(--panel-2)}
+#rd-nav button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+#rd-nav button[disabled]{opacity:.32;cursor:default}
+#rd-pos{display:block;min-width:70px;padding:0 6px;text-align:center;font-size:.74rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.005em}
+.resume-btn{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin:0 2px 12px;padding:9px 12px;border-radius:11px;border:1px solid var(--green);background:var(--green-soft);color:var(--ink);cursor:pointer;font-family:var(--sans)}
+.resume-btn[hidden]{display:none !important}
+.resume-btn:hover{background:var(--panel-2)}
+.resume-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.resume-btn .rb-k{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.resume-btn .rb-t{font-size:.8rem;font-weight:600;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cover-cta .cta[hidden]{display:none !important}
+.cover-cta button.cta{font-family:var(--sans);cursor:pointer;appearance:none}
+.cover-cta button.cta[hidden]{display:none !important}
+.toc-sub a.on{color:var(--green);font-weight:650}
+
 /* ---------- Chân sách ---------- */
 .colophon{max-width:1088px;margin:0 auto;padding:36px clamp(20px,4vw,56px) 70px;font-family:var(--sans);font-size:.84rem;color:var(--muted);border-top:1px solid var(--line)}
 .colophon h3{color:var(--ink);font-size:1rem;margin:0 0 8px}
@@ -363,6 +386,23 @@ details.more > :last-child{margin-bottom:14px}
   .chapter-nav{flex-direction:column}
   .chapter-nav a{max-width:none}
   .fs-group{display:none}
+  .topbar .icon-btn{width:44px;height:44px}
+  #rd-nav{right:12px;bottom:68px}
+  #rd-nav button{width:44px;height:44px}
+  #rd-pos{min-width:60px;font-size:.78rem}
+  #to-top{width:44px;height:44px}
+  .copy-btn{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;font-size:.72rem}
+  .btn{padding:9px 15px}
+  .btn.small{padding:7px 12px;font-size:.78rem}
+  .seg button{padding:9px 13px}
+  .tab-btn{padding:8px 14px}
+  .opt{padding:11px 12px}
+  .lab-ctl input[type=range]{height:28px}
+  .lab-ctl input[type=number],.lab-ctl select{padding:8px 9px}
+  .klt-pick{padding:9px 14px}
+  .klt-sel{padding:8px 10px;min-height:38px}
+  .toc-link{padding:9px 8px}
+  .toc-sub a{padding:8px 0;font-size:.8rem}
 }
 @media (max-width:600px){
   .seg.seg-wide{display:flex;flex-wrap:wrap;width:100%;border:0;border-radius:0;overflow:visible;gap:6px}
@@ -393,7 +433,7 @@ details.more summary{cursor:pointer;font-weight:650;font-size:.86rem;color:var(-
 .clone-cover{display:inline-block;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;font-family:var(--mono);font-size:.66rem;color:var(--muted);background:var(--bg);margin-right:10px;vertical-align:top;line-height:1.35}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel-2:#f3f3f3;--ink:#111;--ink-2:#333;--muted:#555;--line:#ccc;--line-2:#aaa;--green:#14532d;--green-soft:#eef7f0;--amber:#9a5b00;--amber-soft:#fdf3e2;--code-bg:#f6f6f6;--code-ink:#111;--code-head:#e9e9e9;--code-dim:#666}
-  .topbar,.sidebar,.scrim,#to-top,.progress,.chapter-nav,.copy-btn,.tab-btns{display:none !important}
+  .topbar,.sidebar,.scrim,#to-top,#rd-nav,.progress,.chapter-nav,.copy-btn,.tab-btns,.resume-cover{display:none !important}
   .book-switch{display:none !important}
   .content{margin:0}
   .cover{min-height:auto;page-break-after:always;border:0}
@@ -479,6 +519,7 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
     <button class="icon-btn" id="btn-fs-dec" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
     <button class="icon-btn" id="btn-fs-inc" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
   </div>
+  <button class="icon-btn mode-btn" id="btn-mode" type="button" aria-pressed="false" aria-label="Chế độ đọc: cuộn liền — bấm để bật lật từng mục" title="Chế độ đọc: cuộn liền — bấm để bật lật từng mục">Cuộn</button>
   <button class="icon-btn" id="btn-theme" aria-label="Đổi sáng/tối" title="Đổi sáng/tối">
     <svg id="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
   </button>
@@ -502,6 +543,7 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       <input id="toc-search" type="search" placeholder="Tìm chương, mục…" aria-label="Tìm trong mục lục" autocomplete="off">
     </div>
+    <button type="button" class="resume-btn" id="resume" hidden><span class="rb-k">Đọc tiếp</span><span class="rb-t" id="resume-label"></span></button>
     <nav id="toc" aria-label="Danh sách chương"></nav>
     <div class="toc-empty" id="toc-empty">Không có mục nào khớp.</div>
     <div class="sidebar-foot" data-book-foot="flower">
@@ -12976,7 +13018,7 @@ def ghep_cap(wa, wb):
     <button class="btn ghost" id="kf-reset" type="button">Đặt lại</button>
     <span class="lab-note" id="kf-phase" aria-live="polite">Sẵn sàng · vòng 0</span>
   </div>
-  <canvas class="lab-canvas" id="kf-canvas" height="380" tabindex="0" style="height:380px" aria-label="Khung cảnh 3D: máy chủ ở giữa, các máy khách trên vòng tròn, mỗi cột là trọng số cục bộ; kéo để xoay cảnh"></canvas>
+  <canvas class="lab-canvas" id="kf-canvas" height="480" tabindex="0" style="height:480px" aria-label="Khung cảnh 3D: máy chủ ở giữa, các máy khách trên vòng tròn, mỗi cột là trọng số cục bộ; kéo để xoay cảnh"></canvas>
   <div class="klt-legend2">
     <span><i style="background:#255d8c"></i>Cột giữa: mô hình chung w̄ của máy chủ</span>
     <span><i style="background:#1b6b45"></i>Cột ngoài: trọng số cục bộ w<sub>k</sub> của từng máy khách</span>
@@ -15290,7 +15332,7 @@ so từng cặp với FedAvg, CÙNG hạt giống (cùng cách chia, cùng máy 
     <button class="btn ghost" id="kd-reset" type="button">Đặt lại</button>
     <span class="lab-note" id="kd-phase" aria-live="polite">Sẵn sàng · vòng 0</span>
   </div>
-  <canvas class="lab-canvas" id="kd-canvas" height="400" tabindex="0" style="height:400px" aria-label="Mặt mất mát 3D của ba máy khách, chấm xanh là tối ưu từng khách, chốt vàng là nghiệm tổng, đường màu là quỹ đạo thuật toán; kéo để xoay cảnh"></canvas>
+  <canvas class="lab-canvas" id="kd-canvas" height="480" tabindex="0" style="height:480px" aria-label="Mặt mất mát 3D của ba máy khách, chấm xanh là tối ưu từng khách, chốt vàng là nghiệm tổng, đường màu là quỹ đạo thuật toán; kéo để xoay cảnh"></canvas>
   <div class="klt-legend2">
     <span><i style="background:var(--green)"></i>Thung lũng thấp</span>
     <span><i style="background:var(--amber)"></i>Sườn dốc</span>
@@ -19577,7 +19619,7 @@ Máy chủ gỡ mặt nạ khi 10% số máy rớt: số mặt nạ phải tính
     <button class="btn ghost" id="ks-new" type="button">Vòng mới</button>
     <span class="lab-note" id="ks-phase" aria-live="polite">Vòng 1 · chưa gửi</span>
   </div>
-  <canvas class="lab-canvas" id="ks-canvas" height="360" tabindex="0" style="height:360px" aria-label="Khung cảnh 3D: ba hàng Hà, Nam, Lan với năm cột đã che mặt nạ, hàng máy chủ ở trước; kéo để xoay cảnh"></canvas>
+  <canvas class="lab-canvas" id="ks-canvas" height="300" tabindex="0" style="height:300px" aria-label="Khung cảnh 3D: ba hàng Hà, Nam, Lan với năm cột đã che mặt nạ, hàng máy chủ ở trước; kéo để xoay cảnh"></canvas>
   <div class="klt-legend2">
     <span><i style="background:var(--green)"></i>Hà · trọng số + mặt nạ m<sub>1</sub></span>
     <span><i style="background:var(--blue)"></i>Nam · trọng số + mặt nạ m<sub>2</sub></span>
@@ -38668,6 +38710,11 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
 <button id="to-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </button>
+<nav id="rd-nav" aria-label="Điều hướng theo mục">
+  <button type="button" id="rd-prev" aria-label="Mục trước" title="Mục trước (←)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg></button>
+  <span id="rd-pos">—</span>
+  <button type="button" id="rd-next" aria-label="Mục sau" title="Mục sau (→)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
+</nav>
 <script>
 (function () {
   'use strict';
@@ -38692,7 +38739,8 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     };
   }
   function fitCanvas(cv) {
-    var h = parseInt(cv.getAttribute('height'), 10) || 300;
+    if (cv._fitH === undefined) cv._fitH = parseInt(cv.getAttribute('height'), 10) || 300;
+    var h = cv._fitH;
     var w = Math.max(200, Math.round(cv.clientWidth || (cv.parentElement && cv.parentElement.clientWidth) || 600));
     var d = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     cv.width = Math.round(w * d);
@@ -38872,7 +38920,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
         sa.href = '#' + h.id; sa.textContent = text;
         sa.addEventListener('click', closeSidebar);
         sub.appendChild(sa);
-        item.subLinks.push({ el: sa, nTitle: norm(text) });
+        item.subLinks.push({ el: sa, nTitle: norm(text), target: h });
       });
 
       item.root = document.createElement('div'); item.root.className = 'toc-item';
@@ -39054,6 +39102,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     }
     if (y + window.innerHeight >= document.documentElement.scrollHeight - 4) cur = entries[entries.length - 1];
     setActiveEntry(cur);
+    rdSync(cur);
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
@@ -41227,8 +41276,12 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   /* ================= Sách 4 · Học liên kết: bốn phòng thí nghiệm 3D ================= */
   var KLT_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function kltFit(cv) {
-    var h = parseInt(cv.getAttribute('height'), 10) || 360;
+    /* cv.height la thuoc tinh phan anh nguoc ra attribute: chi doc chieu cao goc mot lan */
+    if (cv._fitH === undefined) cv._fitH = parseInt(cv.getAttribute('height'), 10) || 360;
+    var h = cv._fitH;
     var w = Math.max(200, Math.round(cv.clientWidth || 600));
+    /* Man hinh hep: khung 3D thap theo be ngang de bot khoang trong (canh van rong-toi-da) */
+    h = Math.min(h, Math.max(200, Math.round(w * 0.72)));
     var d = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) {
       cv.width = Math.round(w * d); cv.height = Math.round(h * d);
@@ -42243,6 +42296,297 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     big.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
     closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  })();
+
+  /* ================= Chế độ đọc thông minh: lật mục, điều hướng nổi, đọc tiếp ================= */
+  var RD_MODE_KEY = 'flwr-rdmode', RD_POS_KEY = 'flwr-last', RD_OFFSET = 70;
+  var rdFlip = false, rdStops = [], rdBase = {}, rdBook = null, rdCur = -1, rdUser = false;
+  var rdSubEntry = null, rdSubIdx = -2, rdSaveTimer = 0;
+  var rdNav = $('#rd-nav'), rdPosEl = $('#rd-pos'), rdPrevBtn = $('#rd-prev'), rdNextBtn = $('#rd-next');
+  var btnMode = $('#btn-mode'), rdResume = $('#resume'), rdResumeLabel = $('#resume-label');
+
+  function rdLoadPos() {
+    try {
+      var m = JSON.parse(localStorage.getItem(RD_POS_KEY) || '{}');
+      return (m && typeof m === 'object') ? m : {};
+    } catch (e) { return {}; }
+  }
+  function rdAlignedTop(el) {
+    return Math.max(0, el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - RD_OFFSET);
+  }
+  function rdScrollToY(y) {
+    var doc = document.documentElement;
+    var maxY = Math.max(0, doc.scrollHeight - window.innerHeight);
+    y = Math.max(0, Math.min(maxY, Math.round(y)));
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+    catch (e) {
+      var old = doc.style.scrollBehavior;
+      doc.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      doc.style.scrollBehavior = old;
+    }
+    return y;
+  }
+  function rdBuildStops() {
+    rdStops = []; rdBase = {}; rdCur = -1;
+    var b = BOOKS[activeBook];
+    rdBook = activeBook;
+    if (!b) return;
+    b.entries.forEach(function (e) {
+      rdBase[e.ch.id] = rdStops.length;
+      rdStops.push({ el: e.ch, id: e.ch.id, ch: e, kind: 'ch', sub: -1, total: e.subLinks.length, title: e.title });
+      e.subLinks.forEach(function (s, k) {
+        var el = s.target || document.getElementById((s.el.getAttribute('href') || '').slice(1));
+        if (!el) return;
+        rdStops.push({ el: el, id: el.id, ch: e, kind: 'sub', sub: k, total: e.subLinks.length, title: (s.el.textContent || '').trim() });
+      });
+    });
+  }
+  function rdEnsureStops() {
+    if (rdBook !== activeBook || !rdStops.length) rdBuildStops();
+  }
+  function rdStopIndexById(id) {
+    for (var i = 0; i < rdStops.length; i++) if (rdStops[i].id === id) return i;
+    return -1;
+  }
+  function rdJump(i, frac) {
+    rdEnsureStops();
+    if (!rdStops.length) return;
+    rdUser = true;
+    i = Math.max(0, Math.min(rdStops.length - 1, i));
+    var s = rdStops[i], y = rdAlignedTop(s.el);
+    if (frac) {
+      var endY = (i + 1 < rdStops.length) ? rdAlignedTop(rdStops[i + 1].el) : document.documentElement.scrollHeight;
+      var range = Math.max(0, endY - y - window.innerHeight);
+      if (range > 0) y += Math.max(0, Math.min(1, frac)) * range;
+    }
+    rdScrollToY(y);
+    rdCur = i;
+    updateScrollUI();
+  }
+  function rdStep(dir) {
+    rdEnsureStops();
+    if (!rdStops.length) return;
+    if (rdCur < 0) { rdJump(0); return; }
+    var ni = Math.max(0, Math.min(rdStops.length - 1, rdCur + (dir > 0 ? 1 : -1)));
+    if (ni !== rdCur) rdJump(ni);
+  }
+  function rdPage(dir) {
+    rdEnsureStops();
+    if (!rdStops.length) return;
+    if (rdCur < 0) { rdJump(0); return; }
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || 700;
+    var curTop = rdAlignedTop(rdStops[rdCur].el);
+    if (dir > 0) {
+      var nextTop = (rdCur + 1 < rdStops.length) ? rdAlignedTop(rdStops[rdCur + 1].el) : document.documentElement.scrollHeight;
+      if (y + vh < nextTop - 6) rdScrollToY(y + vh * 0.86); else rdStep(1);
+    } else {
+      if (y > curTop + 36) rdScrollToY(Math.max(curTop, y - vh * 0.82)); else rdStep(-1);
+    }
+    updateScrollUI();
+  }
+  function rdSaveNow() {
+    if (!rdNav || rdCur < 0 || !rdStops[rdCur]) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (y < 8) return;
+    var s = rdStops[rdCur];
+    var y0 = rdAlignedTop(s.el);
+    var endY = (rdCur + 1 < rdStops.length) ? rdAlignedTop(rdStops[rdCur + 1].el) : document.documentElement.scrollHeight;
+    var range = Math.max(0, endY - y0 - (window.innerHeight || 700));
+    var f = range > 0 ? Math.max(0, Math.min(1, (y - y0) / range)) : 0;
+    var map = rdLoadPos();
+    var prev = map[activeBook];
+    if (prev && prev.id === s.id && Math.abs((prev.f || 0) - f) < 0.008) return;
+    map[activeBook] = { id: s.id, f: Math.round(f * 1000) / 1000, t: Date.now() };
+    try { localStorage.setItem(RD_POS_KEY, JSON.stringify(map)); } catch (e) {}
+    rdUpdateResume();
+  }
+  function rdUpdateNav(cur, y) {
+    if (!rdNav) return;
+    if (cur < 0) { rdNav.classList.remove('show'); return; }
+    rdNav.classList.toggle('show', y > 260);
+    var s = rdStops[cur];
+    if (rdPosEl) rdPosEl.textContent = s.kind === 'sub' ? ('Mục ' + (s.sub + 1) + '/' + s.total) : chapterLabel(s.ch.ch);
+    if (rdPrevBtn) rdPrevBtn.disabled = cur <= 0;
+    if (rdNextBtn) rdNextBtn.disabled = cur >= rdStops.length - 1;
+    var desc = chapterLabel(s.ch.ch) + ' · ' + (s.kind === 'sub' ? ('mục ' + (s.sub + 1) + '/' + s.total + ' ' + s.title) : 'đầu chương');
+    if (desc.length > 120) desc = desc.slice(0, 118) + '…';
+    rdNav.title = desc;
+    if (rdPrevBtn) rdPrevBtn.title = cur > 0 ? ('Mục trước (←) · ' + (rdStops[cur - 1].kind === 'sub' ? ('mục ' + (rdStops[cur - 1].sub + 1) + '/' + rdStops[cur - 1].total) : chapterLabel(rdStops[cur - 1].ch.ch))) : 'Đang ở mục đầu tiên';
+    if (rdNextBtn) rdNextBtn.title = cur < rdStops.length - 1 ? ('Mục sau (→) · ' + (rdStops[cur + 1].kind === 'sub' ? ('mục ' + (rdStops[cur + 1].sub + 1) + '/' + rdStops[cur + 1].total) : chapterLabel(rdStops[cur + 1].ch.ch))) : 'Đang ở mục cuối cùng';
+  }
+  function rdUpdateSub(cur) {
+    var e = activeEntry;
+    var k = (cur >= 0 && rdStops[cur] && rdStops[cur].kind === 'sub') ? rdStops[cur].sub : -1;
+    if (e === rdSubEntry && k === rdSubIdx) return;
+    if (rdSubEntry) rdSubEntry.subLinks.forEach(function (s) { s.el.classList.remove('on'); s.el.removeAttribute('aria-current'); });
+    rdSubEntry = e; rdSubIdx = k;
+    if (e && k >= 0 && e.subLinks[k]) {
+      e.subLinks[k].el.classList.add('on');
+      e.subLinks[k].el.setAttribute('aria-current', 'location');
+    }
+  }
+  function rdSync(curEntry) {
+    if (!rdNav) return;
+    if (rdBook !== activeBook) { rdBuildStops(); rdUpdateResume(); }
+    if (!rdStops.length) { rdNav.classList.remove('show'); return; }
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || 700;
+    var atEnd = y + vh >= document.documentElement.scrollHeight - 4;
+    var cur = -1;
+    if (curEntry) {
+      var base = rdBase[curEntry.ch.id];
+      if (base !== undefined) {
+        cur = base;
+        for (var i = base + 1; i < rdStops.length && rdStops[i].ch === curEntry; i++) {
+          if (rdStops[i].el.getBoundingClientRect().top <= 140) cur = i; else break;
+        }
+        if (atEnd && entries.length && curEntry === entries[entries.length - 1]) cur = rdStops.length - 1;
+      }
+    }
+    if (cur !== rdCur) {
+      rdCur = cur;
+      if (cur >= 0 && rdUser) rdSaveNow();
+    }
+    rdUpdateNav(cur, y);
+    rdUpdateSub(cur);
+    if (cur >= 0 && rdUser) {
+      clearTimeout(rdSaveTimer);
+      rdSaveTimer = setTimeout(rdSaveNow, 500);
+    }
+  }
+  function rdResumeInfo(book) {
+    var map = rdLoadPos(), it = map[book];
+    if (!it || !it.id) return null;
+    var el = document.getElementById(it.id);
+    if (!el || !el.closest) return null;
+    var bk = el.closest('.book[data-book]');
+    if (!bk || bk.getAttribute('data-book') !== book) return null;
+    var ch = el.closest('.chapter');
+    if (!ch) return null;
+    var label = chapterLabel(ch);
+    if (el.tagName === 'H2') {
+      var t = (el.textContent || '').trim();
+      if (t) label += ' · ' + (t.length > 58 ? t.slice(0, 56) + '…' : t);
+    } else {
+      label += ' · ' + shortTitle(ch.getAttribute('data-title') || '');
+    }
+    return { el: el, f: (typeof it.f === 'number') ? it.f : 0, label: label };
+  }
+  function rdUpdateResume() {
+    var info = rdResumeInfo(activeBook);
+    if (rdResume) {
+      rdResume.hidden = !info;
+      if (info && rdResumeLabel) rdResumeLabel.textContent = info.label;
+    }
+    $$('.resume-cover').forEach(function (b) {
+      var x = rdResumeInfo(b.getAttribute('data-book'));
+      b.hidden = !x;
+      b.title = x ? ('Đọc tiếp: ' + x.label) : '';
+      b.setAttribute('aria-label', x ? ('Đọc tiếp ' + x.label) : 'Đọc tiếp');
+    });
+  }
+  function rdResumeBook(book) {
+    var info = rdResumeInfo(book);
+    if (!info) return;
+    if (book !== activeBook) switchBook(book, { scroll: false });
+    rdEnsureStops();
+    var i = rdStopIndexById(info.el.id);
+    if (i >= 0) rdJump(i, info.f);
+    else { rdScrollToY(rdAlignedTop(info.el)); updateScrollUI(); }
+    closeSidebar();
+  }
+  function setRdFlip(on, persist) {
+    rdFlip = !!on;
+    root.classList.toggle('rd-flip', rdFlip);
+    if (btnMode) {
+      btnMode.classList.toggle('on', rdFlip);
+      btnMode.setAttribute('aria-pressed', rdFlip ? 'true' : 'false');
+      btnMode.textContent = rdFlip ? 'Lật' : 'Cuộn';
+      var tip = rdFlip ? 'Chế độ đọc: lật từng mục — ← → chuyển mục, Space/PageDown lật trang'
+        : 'Chế độ đọc: cuộn liền — bấm để bật lật từng mục';
+      btnMode.title = tip;
+      btnMode.setAttribute('aria-label', tip);
+    }
+    if (persist) { try { localStorage.setItem(RD_MODE_KEY, rdFlip ? 'flip' : 'scroll'); } catch (e) {} }
+  }
+  function rdKey(e) {
+    if (!rdFlip || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    var fz = document.getElementById('fig-zoom');
+    if (fz && fz.classList.contains('on')) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('.lab,[contenteditable=""],[contenteditable="true"]')) return;
+    var k = e.key;
+    var isSpace = (k === ' ' || k === 'Spacebar');
+    var inter = !!(t && t.closest && t.closest('input,textarea,select,button,a,summary'));
+    var inBar = !!(t && t.closest && t.closest('.topbar,#rd-nav'));
+    if (isSpace) {
+      if (inter && !(t.closest && t.closest('#rd-nav'))) return;
+      e.preventDefault();
+      rdPage(e.shiftKey ? -1 : 1);
+      return;
+    }
+    if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'PageDown' && k !== 'PageUp') return;
+    if (inter && !inBar) return;
+    e.preventDefault();
+    if (k === 'ArrowRight') rdStep(1);
+    else if (k === 'ArrowLeft') rdStep(-1);
+    else if (k === 'PageDown') rdPage(1);
+    else rdPage(-1);
+  }
+  function rdInitSwipe() {
+    var main = $('#main');
+    if (!main) return;
+    var sx = 0, sy = 0, st = 0, armed = false;
+    main.addEventListener('touchstart', function (e) {
+      armed = false;
+      if (!rdFlip || !e.touches || e.touches.length !== 1) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('pre,.table-wrap,.mathblock,.lab,input,textarea,select,a,button,summary,[contenteditable],#fig-zoom')) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); armed = true;
+    }, { passive: true });
+    main.addEventListener('touchend', function (e) {
+      if (!armed) return;
+      armed = false;
+      if (Date.now() - st > 800) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < 1.8 * Math.abs(dy)) return;
+      rdStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  (function rdInit() {
+    if (btnMode) btnMode.addEventListener('click', function () { setRdFlip(!rdFlip, true); });
+    if (rdPrevBtn) rdPrevBtn.addEventListener('click', function () { rdStep(-1); });
+    if (rdNextBtn) rdNextBtn.addEventListener('click', function () { rdStep(1); });
+    if (rdResume) rdResume.addEventListener('click', function () { rdResumeBook(activeBook); });
+    $$('.book[data-book] .cover .cover-cta').forEach(function (cta) {
+      var bkEl = cta.closest('.book[data-book]');
+      if (!bkEl || cta.querySelector('.resume-cover')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cta ghost resume-cover';
+      btn.hidden = true;
+      btn.setAttribute('data-book', bkEl.getAttribute('data-book'));
+      btn.textContent = 'Đọc tiếp';
+      btn.addEventListener('click', function () { rdResumeBook(bkEl.getAttribute('data-book')); });
+      cta.appendChild(btn);
+    });
+    document.addEventListener('keydown', rdKey);
+    /* Chi luu vi tri sau khi nguoi dung thuc su tuong tac: cuon mo trang hay tu nhay ve dau sach khong duoc ghi de */
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (ev) {
+      document.addEventListener(ev, function () { rdUser = true; }, { passive: true });
+    });
+    document.addEventListener('keydown', function () { rdUser = true; }, true);
+    rdInitSwipe();
+    var saved = null;
+    try { saved = localStorage.getItem(RD_MODE_KEY); } catch (e) {}
+    setRdFlip(saved === 'flip', false);
+    rdBook = null;
+    rdEnsureStops();
+    rdUpdateResume();
   })();
   redrawAll();
   updateScrollUI();

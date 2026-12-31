@@ -455,6 +455,16 @@ figure.fig img:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .fz-hint{position:fixed;left:0;right:0;bottom:0;margin:0;padding:9px 12px 10px;font-family:var(--sans);font-size:.74rem;color:rgba(255,255,255,.82);background:linear-gradient(transparent,rgba(6,12,10,.92) 45%);pointer-events:none;text-align:center}
 html.fz-lock,html.fz-lock body{overflow:hidden}
 @media print{#fig-zoom{display:none!important}}
+/* Khoi muc tieu chuong, Can biet truoc, Cau hoi tu kiem tra (sach 4) */
+#book-klt .ch-body > h2.obj-h{margin:1.6em 0 0;padding:11px 16px 9px;background:var(--green-soft);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;font-size:.95rem;letter-spacing:.005em}
+#book-klt .ch-body > .obj-list{margin:0 0 1.6em;padding:12px 20px 12px 38px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow-sm)}
+#book-klt .ch-body > .obj-list li{margin:.34em 0}
+#book-klt .ch-body > h2.pre-h{margin:1.6em 0 0;padding:9px 16px 7px;background:var(--panel-2);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;font-size:.9rem}
+#book-klt .ch-body > .pre-list{margin:0 0 1.6em;padding:10px 20px 10px 34px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px}
+#book-klt .ch-body > h2.chk-h{margin:1.6em 0 0;padding:11px 16px 9px;background:var(--amber-soft);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;font-size:.95rem;color:var(--amber)}
+#book-klt .ch-body > .chk-list{margin:0 0 1.6em;padding:12px 20px 12px 38px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px}
+#book-klt .ch-body > :is(h2.obj-h,h2.pre-h,h2.chk-h){break-after:avoid;page-break-after:avoid}
+#book-klt .ch-body > :is(.obj-list,.pre-list,.chk-list){break-inside:avoid;page-break-inside:avoid}
 </style>
 </head>
 <body>
@@ -42159,6 +42169,18 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     if (!want || BOOK_LIST.indexOf(want) < 0) want = BOOK_LIST[0];
     switchBook(want, { hash: !!hashBook, scroll: false });
     if (hashBook) requestAnimationFrame(scrollToHash);
+  })();
+  (function initKltBlocks() {
+    var heads = [['Học xong chương này', 'obj-h', 'obj-list'], ['Cần biết trước', 'pre-h', 'pre-list'], ['Câu hỏi tự kiểm tra', 'chk-h', 'chk-list']];
+    $$('#book-klt .ch-body > h2').forEach(function (h) {
+      var t = (h.textContent || '').trim();
+      for (var i = 0; i < heads.length; i++) {
+        if (t.indexOf(heads[i][0]) !== 0) continue;
+        var nx = h.nextElementSibling;
+        if (nx && (nx.tagName === 'OL' || nx.tagName === 'UL')) { h.classList.add(heads[i][1]); nx.classList.add(heads[i][2]); }
+        break;
+      }
+    });
   })();
   (function initFigZoom() {
     var imgs = $$('figure.fig img');

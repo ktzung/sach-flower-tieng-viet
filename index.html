@@ -529,6 +529,12 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
 .sim-sess{position:relative;margin:14px 0;padding:14px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow-sm);break-inside:avoid;page-break-inside:avoid}
 .sim-sess.ok{border-left:4px solid var(--green)}
 .sim-sess.off{border-left:4px solid var(--line-2);background:var(--panel-2)}
+#book-simons .sim-sess.is-hidden,#book-simons .sim-day-head.is-hidden,#book-simons > section.chapter.is-hidden{display:none}
+#sim-qbar,.sim-qbar{position:sticky;top:calc(var(--topbar-h) + 8px);z-index:14;display:flex;align-items:center;gap:10px;margin:10px auto 0;width:max-content;max-width:calc(100% - 24px);padding:7px 8px 7px 15px;border-radius:999px;border:1px solid var(--amber);background:var(--amber-soft);color:var(--ink);font-family:var(--sans);font-size:.82rem;font-weight:650;box-shadow:var(--shadow-sm)}
+.sim-qbar[hidden]{display:none}
+#sim-qclear{appearance:none;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 11px;font-family:var(--sans);font-size:.76rem;font-weight:650;cursor:pointer}
+#sim-qclear:hover{border-color:var(--green);color:var(--green)}
+#sim-qclear:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .sim-top{display:flex;align-items:baseline;gap:9px 10px;flex-wrap:wrap}
 .sim-code{font-family:var(--mono);font-size:.72rem;font-weight:800;letter-spacing:.03em;color:var(--green);background:var(--green-soft);border:1px solid var(--line);border-radius:7px;padding:2px 7px;flex:none}
 .sim-sess.off .sim-code{color:var(--muted);background:var(--panel);}
@@ -38849,6 +38855,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     <span>Sách không lưu tệp video; nút Tải video chỉ sinh lệnh để chạy khi cần.</span>
   </div>
 </section>
+<div class="sim-qbar" id="sim-qbar" hidden><span id="sim-qcount"></span><button type="button" id="sim-qclear">Xóa lọc</button></div>
 <section class="chapter" id="sim-m0" data-num="M0" data-part="Chuỗi Simons 2026 · 4 chặng" data-title="Boot Camp: nền tảng học liên kết và cộng tác">
   <header class="ch-head">
     <p class="ch-kicker">Chặng 0 · 26–30/01/2026 · 5 ngày</p>
@@ -40522,6 +40529,13 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
   if (c1) c1.addEventListener('click', function () { dlg.close(); });
   if (c2) c2.addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  var qclear = document.getElementById('sim-qclear');
+  var searchBox = document.getElementById('toc-search');
+  if (qclear && searchBox) qclear.addEventListener('click', function () {
+    searchBox.value = '';
+    searchBox.dispatchEvent(new Event('input', { bubbles: true }));
+    searchBox.focus();
+  });
 })();
 </script>
 </div>
@@ -40850,22 +40864,83 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     return true;
   }
 
+  var SIM_IDX = null;
+  function simIndex() {
+    if (SIM_IDX) return SIM_IDX;
+    SIM_IDX = $$('#book-simons .sim-sess').map(function (c) {
+      var t = c.querySelector('.sim-title');
+      var b = c.querySelector('.sim-by');
+      var s = c.querySelector('.sim-sum p');
+      var hay = norm([c.id.replace(/^sim-/, ''), t ? t.textContent : '', b ? b.textContent : '',
+        s ? s.textContent : ''].join(' '));
+      return { el: c, hay: hay };
+    });
+    return SIM_IDX;
+  }
+  function filterSimons(q) {
+    var bk = document.getElementById('book-simons');
+    if (!bk) return 0;
+    var on = activeBook === 'simons' && !!q;
+    var matched = 0;
+    simIndex().forEach(function (it) {
+      var hide = on && it.hay.indexOf(q) === -1;
+      it.el.classList.toggle('is-hidden', hide);
+      if (!hide) matched++;
+    });
+    $$('.sim-day-head', bk).forEach(function (hd) {
+      var has = false;
+      var n = hd.nextElementSibling;
+      while (n && !n.classList.contains('sim-day-head') && !n.classList.contains('ch-summary') && n.tagName !== 'SECTION') {
+        if (n.classList.contains('sim-sess') && !n.classList.contains('is-hidden')) { has = true; break; }
+        n = n.nextElementSibling;
+      }
+      hd.classList.toggle('is-hidden', on && !has);
+    });
+    $$('section.chapter', bk).forEach(function (ch) {
+      var has = !!ch.querySelector('.sim-sess:not(.is-hidden)');
+      ch.classList.toggle('is-hidden', on && !has);
+    });
+    var bar = document.getElementById('sim-qbar');
+    if (bar) {
+      bar.hidden = !on;
+      var cnt = document.getElementById('sim-qcount');
+      if (cnt) cnt.textContent = on ? ('Đang lọc: ' + matched + ' phiên khớp') : '';
+    }
+    return matched;
+  }
   function filterTOC() {
     if (!tocSearch || !tocEl) return;
     var raw = tocSearch.value.trim();
     var q = norm(raw);
+    var simOn = activeBook === 'simons' && !!q;
+    var simMatched = filterSimons(q);
     var visible = 0;
     groups.forEach(function (g) {
       var gv = 0;
       g.items.forEach(function (it) {
+        var subHit = false;
         if (!q) {
           it.root.style.display = '';
           it.sub.classList.toggle('open', it === activeEntry);
           it.subLinks.forEach(function (s) { s.el.style.display = ''; });
           gv++;
+        } else if (simOn) {
+          var chVis = !!(it.ch && !it.ch.classList.contains('is-hidden'));
+          it.subLinks.forEach(function (s) {
+            var t = s.target;
+            var vis = false;
+            if (t && t.classList.contains('sim-day-h')) {
+              var hd = t.closest('.sim-day-head');
+              vis = !!(hd && !hd.classList.contains('is-hidden'));
+            }
+            s.el.style.display = vis ? '' : 'none';
+            if (vis) subHit = true;
+          });
+          it.root.style.display = chVis ? '' : 'none';
+          it.sub.classList.toggle('open', chVis && subHit);
+          if (chVis) gv++;
         } else {
           var titleHit = it.nTitle.indexOf(q) >= 0;
-          var subHit = false;
           it.subLinks.forEach(function (s) {
             var hit = titleHit || s.nTitle.indexOf(q) >= 0;
             s.el.style.display = hit ? '' : 'none';
@@ -40880,7 +40955,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
       g.el.style.display = gv ? '' : 'none';
       visible += gv;
     });
-    if (tocEmpty) tocEmpty.style.display = visible ? 'none' : 'block';
+    if (tocEmpty) tocEmpty.style.display = (visible || (simOn && simMatched)) ? 'none' : 'block';
   }
   if (tocSearch) {
     tocSearch.addEventListener('input', filterTOC);

@@ -593,6 +593,83 @@ html[data-theme="dark"] .sim-sum-k{color:var(--amber)}
   .sim-sess{box-shadow:none}
 }
 </style>
+<style id="ev-style">
+/* ---------- Hội nghị & Workshop 2027: thông báo đếm ngược ---------- */
+.ev-notice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:var(--topbar-h);padding:7px 12px 7px 14px;background:var(--amber-soft);border-bottom:1px solid var(--amber);color:var(--ink);font-family:var(--sans);font-size:.82rem;line-height:1.4}
+.ev-notice[hidden]{display:none}
+.evn-k{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--amber);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.evn-t{flex:1 1 240px;min-width:0;font-weight:650;font-variant-numeric:tabular-nums}
+.evn-a{color:var(--green);font-weight:700;text-decoration:underline;white-space:nowrap}
+.evn-x{width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);font-family:var(--sans);font-size:1rem;font-weight:700;line-height:1;cursor:pointer}
+.evn-x:hover{border-color:var(--amber)}
+.ev-side{display:block;width:100%;text-align:left;margin:10px 0 2px;padding:9px 11px;border-radius:11px;border:1px solid var(--amber);background:var(--amber-soft);color:var(--ink);cursor:pointer;font-family:var(--sans);line-height:1.35}
+.ev-side:hover{border-color:var(--ink-2)}
+.evs-k{display:block;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.evs-t{display:block;margin-top:2px;font-size:.78rem;font-weight:650;font-variant-numeric:tabular-nums}
+.events{border-bottom:1px solid var(--line);padding:clamp(34px,5vw,64px) clamp(20px,4vw,52px);font-family:var(--sans);background:radial-gradient(900px 420px at 92% -10%,var(--amber-soft) 0%,transparent 62%),radial-gradient(760px 460px at 0% 110%,var(--green-soft) 0%,transparent 60%),var(--bg-soft)}
+.ev-inner{max-width:1120px;margin:0 auto}
+.ev-kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#8a5209;margin:0 0 10px}
+html[data-theme="dark"] .ev-kicker{color:var(--amber)}
+.events h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px;color:var(--ink)}
+.ev-lead{margin:0 0 22px;max-width:78ch;font-size:1rem;line-height:1.55;color:var(--ink-2)}
+.ev-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 26px;align-items:center;border-radius:20px;padding:clamp(18px,2.6vw,28px) clamp(18px,2.6vw,30px);background:linear-gradient(128deg,#123626 0%,#1b5a3c 58%,#237a50 100%);color:#eef6ef;margin:0 0 20px;box-shadow:var(--shadow)}
+html[data-theme="dark"] .ev-hero{background:linear-gradient(128deg,#0e2a1d 0%,#164a31 60%,#1c5d3d 100%)}
+.ev-hero-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f2c56b;margin:0 0 6px}
+.ev-hero-t{font-size:clamp(1.15rem,2.2vw,1.55rem);font-weight:750;line-height:1.25;color:#fff;margin:0 0 4px}
+.ev-hero-d{font-size:.9rem;line-height:1.5;color:#cfe5d5;margin:0}
+.ev-hero-cd{display:flex;gap:8px}
+.ev-b{min-width:64px;padding:9px 6px 8px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);text-align:center}
+.ev-b b{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.ev-b span{display:block;margin-top:5px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#cfe5d5}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.ev-card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px 18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.ev-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
+.ev-card[data-state="urgent"]::before{background:var(--red)}
+.ev-card[data-state="live"]::before{background:var(--amber)}
+.ev-card[data-state="past"]::before{background:var(--line-2)}
+.ev-card[data-state="past"]{opacity:.82}
+.ev-top{display:flex;justify-content:space-between;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.ev-kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid var(--line-2);border-radius:999px;padding:2px 9px}
+.ev-state{font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line-2);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-state.soon{background:var(--amber-soft);border-color:var(--amber);color:var(--ink)}
+.ev-state.urgent{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.ev-state.live{background:var(--green);border-color:var(--green);color:#fff}
+.ev-state.past{background:var(--panel-2);border-color:var(--line);color:var(--muted)}
+html[data-theme="dark"] .ev-state.live{color:#0b1410}
+.ev-card h3{margin:0;font-size:1.1rem;font-weight:750;line-height:1.3}
+.ev-card h3 a{color:var(--ink);text-decoration:none}
+.ev-card h3 a:hover{color:var(--green);text-decoration:underline}
+.ev-sub{margin:0;color:var(--ink-2);font-size:.86rem;line-height:1.45}
+.ev-meta{display:flex;flex-wrap:wrap;gap:5px 13px;margin:2px 0;font-size:.8rem;color:var(--muted)}
+.ev-meta span{display:inline-flex;align-items:center;gap:6px}
+.ev-meta i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+.ev-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;font-size:.84rem;padding:6px 10px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line)}
+.ev-row-k{font-weight:700;color:var(--ink-2);white-space:nowrap}
+.ev-row-v{color:var(--ink-2);font-size:.77rem;line-height:1.4}
+.ev-cd{font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.ev-row.urgent{border-color:var(--amber);background:var(--amber-soft)}
+.ev-row.urgent .ev-cd{color:var(--ink)}
+.ev-row.past{opacity:.72}
+.ev-row.past .ev-cd,.ev-cd.pastcd{color:var(--muted)}
+.ev-cd.livecd{color:var(--amber)}
+.ev-note{margin:2px 0 0;font-size:.78rem;color:var(--muted);line-height:1.45}
+.ev-foot{margin:16px 0 0;font-size:.78rem;color:var(--ink-2);line-height:1.5;max-width:90ch}
+.ev-foot a{color:var(--ink-2)}
+@media (max-width:760px){
+  .ev-hero{grid-template-columns:1fr}
+  .ev-hero-cd{gap:6px;flex-wrap:wrap}
+  .ev-b{min-width:52px;padding:7px 4px 6px}
+  .ev-b b{font-size:1.35rem}
+  .ev-b span{font-size:.6rem;letter-spacing:.06em}
+}
+@media (prefers-reduced-motion:reduce){
+  .ev-card,.ev-state,.ev-row{transition:none}
+}
+@media print{
+  .ev-notice,.ev-side{display:none!important}
+  .ev-card{break-inside:avoid;box-shadow:none}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -632,6 +709,7 @@ html[data-theme="dark"] .sim-sum-k{color:var(--amber)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       <input id="toc-search" type="search" placeholder="Tìm chương, mục…" aria-label="Tìm trong mục lục" autocomplete="off">
     </div>
+    <button type="button" class="ev-side" id="ev-side" title="Xem lịch hội nghị, workshop 2027"><span class="evs-k">Đếm ngược hội nghị 2027</span><span class="evs-t" id="ev-side-txt">Đang tính…</span></button>
     <div class="sim-side" id="sim-side" hidden><span id="sim-side-count"></span><button type="button" class="sim-qclear" id="sim-side-clear">Xóa lọc</button></div>
     <button type="button" class="resume-btn" id="resume" hidden><span class="rb-k">Đọc tiếp</span><span class="rb-t" id="resume-label"></span></button>
     <nav id="toc" aria-label="Danh sách chương"></nav>
@@ -654,6 +732,7 @@ html[data-theme="dark"] .sim-sum-k{color:var(--amber)}
   </aside>
   <div class="scrim" id="scrim"></div>
   <main id="main" class="content">
+<div class="ev-notice" id="ev-notice" role="region" aria-label="Thông báo đếm ngược hội nghị 2027" hidden><span class="evn-k">Đếm ngược</span><span class="evn-t" id="ev-notice-txt"></span><a class="evn-a" href="#su-kien-2027" id="ev-notice-a">Xem lịch 2027</a><button type="button" class="evn-x" id="ev-notice-x" aria-label="Ẩn thông báo này" title="Ẩn thông báo này">×</button></div>
 <div class="book" id="book-flower" data-book="flower">
 <section class="cover" id="cover" aria-label="Bìa sách">
   <div class="cover-inner">
@@ -720,6 +799,104 @@ html[data-theme="dark"] .sim-sum-k{color:var(--amber)}
   <div class="cover-note">
     <span>Biên soạn cho học tập &amp; giảng dạy · Không thương mại · Dựa trên tài liệu chính thức Flower framework 1.47.0</span>
     <span>Đối chiếu mã nguồn: <a href="https://github.com/flwrlabs/flower" target="_blank" rel="noopener">github.com/flwrlabs/flower</a></span>
+  </div>
+</section>
+
+<section class="events" id="su-kien-2027" aria-labelledby="ev-h">
+  <div class="ev-inner">
+    <header class="ev-head">
+      <p class="ev-kicker">Cập nhật 01/01/2027 · Lịch 2027</p>
+      <h2 id="ev-h">Hội nghị &amp; Workshop học liên kết sắp diễn ra</h2>
+      <p class="ev-lead">Năm sự kiện quốc tế năm 2027 dành cho người học và làm nghiên cứu học liên kết: nơi gửi bài, nơi đăng ký dự hoặc học trực tiếp. Đồng hồ đếm ngược tính theo đồng hồ máy bạn và tự cập nhật mỗi giây. Hạn gửi bài tính đến 23:59:59 ngày cuối theo giờ AoE (UTC-12); giờ Việt Nam (UTC+7) đã được quy đổi kèm. Bấm vào tên sự kiện để mở trang chính thức.</p>
+    </header>
+
+    <div class="ev-hero" id="ev-hero" aria-label="Đếm ngược mốc gần nhất">
+      <div class="ev-hero-main">
+        <p class="ev-hero-k">Mốc gần nhất</p>
+        <p class="ev-hero-t" id="ev-hero-title">Đang tải lịch…</p>
+        <p class="ev-hero-d" id="ev-hero-when"></p>
+      </div>
+      <div class="ev-hero-cd" role="timer" aria-label="Thời gian còn lại đến mốc gần nhất">
+        <div class="ev-b"><b id="ev-hero-d">0</b><span>ngày</span></div>
+        <div class="ev-b"><b id="ev-hero-h">00</b><span>giờ</span></div>
+        <div class="ev-b"><b id="ev-hero-m">00</b><span>phút</span></div>
+        <div class="ev-b"><b id="ev-hero-s">00</b><span>giây</span></div>
+      </div>
+    </div>
+
+    <div class="ev-grid">
+      <article class="ev-card" data-ev-id="flfm-www27" data-ev-name="FL@FM-TheWebConf'27" data-ev-place="Dublin, Ireland" data-ev-start="2027-05-11T00:00:00+07:00" data-ev-end="2027-05-11T23:59:59+07:00" data-ev-deadline="2027-01-05T11:59:59Z" data-ev-dl-lab="04/01/2027, 23:59:59 AoE (05/01, 18:59:59 giờ VN)" data-ev-when="11/05/2027">
+        <div class="ev-top"><span class="ev-kind">Workshop</span><span class="ev-state" data-ev-state>Sắp diễn ra</span></div>
+        <h3><a href="https://federated-learning.org/fl@fm-www-2027/" target="_blank" rel="noopener">FL@FM-TheWebConf'27</a></h3>
+        <p class="ev-sub">International Workshop on Federated Foundation Models for the Web 2027, tổ chức cùng The Web Conference 2027</p>
+        <p class="ev-meta"><span><i></i>11/05/2027</span><span><i></i>Dublin, Ireland</span></p>
+        <div class="ev-row" data-ev-dlrow>
+          <span class="ev-row-k">Gửi bài</span>
+          <span class="ev-row-v">04/01/2027, 23:59:59 AoE · giờ VN: 05/01, 18:59:59</span>
+          <span class="ev-cd" data-ev-dlcd>đang tính…</span>
+        </div>
+        <div class="ev-row">
+          <span class="ev-row-k">Khai mạc</span>
+          <span class="ev-cd" data-ev-stcd>đang tính…</span>
+        </div>
+        <p class="ev-note">Thông báo kết quả: 01/02/2027 · Camera-ready: 16/02/2027.</p>
+      </article>
+
+      <article class="ev-card" data-ev-id="flics-2027" data-ev-name="FLICS 2027" data-ev-place="Naples, Italy" data-ev-start="2027-06-14T00:00:00+07:00" data-ev-end="2027-06-16T23:59:59+07:00" data-ev-deadline="2027-02-21T11:59:59Z" data-ev-dl-lab="20/02/2027, 23:59:59 AoE (21/02, 18:59:59 giờ VN)" data-ev-when="14–16/06/2027">
+        <div class="ev-top"><span class="ev-kind">Hội nghị · Hybrid</span><span class="ev-state" data-ev-state>Sắp diễn ra</span></div>
+        <h3><a href="https://flics-conference.org/" target="_blank" rel="noopener">FLICS 2027</a></h3>
+        <p class="ev-sub">3rd IEEE International Conference on Federated Learning and Intelligent Computing Systems, đồng tài trợ bởi IEEE</p>
+        <p class="ev-meta"><span><i></i>14–16/06/2027</span><span><i></i>Naples, Italy</span><span><i></i>Hybrid</span></p>
+        <div class="ev-row" data-ev-dlrow>
+          <span class="ev-row-k">Gửi bài</span>
+          <span class="ev-row-v">20/02/2027, 23:59:59 AoE · giờ VN: 21/02, 18:59:59</span>
+          <span class="ev-cd" data-ev-dlcd>đang tính…</span>
+        </div>
+        <div class="ev-row">
+          <span class="ev-row-k">Khai mạc</span>
+          <span class="ev-cd" data-ev-stcd>đang tính…</span>
+        </div>
+        <p class="ev-note">Thông báo kết quả: 15/04/2027 · Tác giả có bài được nhận được giảm 20% học phí FDL 2027.</p>
+      </article>
+
+      <article class="ev-card" data-ev-id="flta-school-2027" data-ev-name="FLTA Summer School 2027" data-ev-place="Xanthi, Hy Lạp" data-ev-start="2027-06-26T00:00:00+07:00" data-ev-end="2027-07-05T23:59:59+07:00" data-ev-when="26/06–05/07/2027">
+        <div class="ev-top"><span class="ev-kind">Summer school</span><span class="ev-state" data-ev-state>Sắp diễn ra</span></div>
+        <h3><a href="https://school.flta-conference.org/" target="_blank" rel="noopener">FLTA Summer School 2027</a></h3>
+        <p class="ev-sub">FLTA Federated Machine Learning International Summer School 2027, lần thứ 5</p>
+        <p class="ev-meta"><span><i></i>26/06–05/07/2027</span><span><i></i>Xanthi, Hy Lạp</span></p>
+        <div class="ev-row">
+          <span class="ev-row-k">Khai mạc</span>
+          <span class="ev-cd" data-ev-stcd>đang tính…</span>
+        </div>
+        <p class="ev-note">Hạn đăng ký và chương trình: chưa công bố (TBA).</p>
+      </article>
+
+      <article class="ev-card" data-ev-id="fdl-2027" data-ev-name="FDL 2027" data-ev-place="Córdoba, Tây Ban Nha" data-ev-start="2027-07-05T00:00:00+07:00" data-ev-end="2027-07-09T23:59:59+07:00" data-ev-when="05–09/07/2027">
+        <div class="ev-top"><span class="ev-kind">Summer school · Hybrid</span><span class="ev-state" data-ev-state>Sắp diễn ra</span></div>
+        <h3><a href="https://intelligent-systems.net/FDL/" target="_blank" rel="noopener">FDL 2027</a></h3>
+        <p class="ev-sub">International Summer School on Federated and Distributed Learning 2027 — từ học liên kết truyền thống đến học liên kết tác tử (agentic federated learning)</p>
+        <p class="ev-meta"><span><i></i>05–09/07/2027</span><span><i></i>Córdoba, Tây Ban Nha</span><span><i></i>Hybrid</span></p>
+        <div class="ev-row">
+          <span class="ev-row-k">Khai mạc</span>
+          <span class="ev-cd" data-ev-stcd>đang tính…</span>
+        </div>
+        <p class="ev-note">50 suất trực tiếp · 5 ECTS · Nhận đơn từ 05/11/2026, đến khi hết chỗ.</p>
+      </article>
+
+      <article class="ev-card" data-ev-id="flta-2027" data-ev-name="FLTA 2027" data-ev-place="Alicante, Tây Ban Nha" data-ev-start="2027-10-19T00:00:00+07:00" data-ev-end="2027-10-22T23:59:59+07:00" data-ev-when="19–22/10/2027">
+        <div class="ev-top"><span class="ev-kind">Hội nghị</span><span class="ev-state" data-ev-state>Sắp diễn ra</span></div>
+        <h3><a href="https://flta-conference.org/flta-2027/" target="_blank" rel="noopener">FLTA 2027</a></h3>
+        <p class="ev-sub">5th IEEE International Conference on Federated Learning Technologies and Applications</p>
+        <p class="ev-meta"><span><i></i>19–22/10/2027</span><span><i></i>Alicante, Tây Ban Nha</span></p>
+        <div class="ev-row">
+          <span class="ev-row-k">Khai mạc</span>
+          <span class="ev-cd" data-ev-stcd>đang tính…</span>
+        </div>
+        <p class="ev-note">Hạn gửi bài: chưa công bố (TBA).</p>
+      </article>
+    </div>
+
+    <p class="ev-foot">Nguồn: trang chính thức của từng sự kiện (bấm vào tên sự kiện để mở). Ngày tháng đối chiếu ngày 01/01/2027; hạn chót và địa điểm có thể thay đổi, hãy kiểm tra lại trước khi gửi bài hoặc đăng ký. Giờ AoE (Anywhere on Earth) là UTC-12.</p>
   </div>
 </section>
 
@@ -40858,8 +41035,13 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     }
     applyBookMeta(name);
     if (tocSearch) tocSearch.value = '';
-    if (opts.hash !== true) {
+    if (opts.hash !== true && !opts.init) {
+      var keepY = window.scrollY || window.pageYOffset || 0;
+      var docEl = document.documentElement, sbPrev = docEl.style.scrollBehavior;
+      docEl.style.scrollBehavior = 'auto';
       try { history.replaceState(null, '', '#' + (b.chapters[0] ? b.chapters[0].id : name)); } catch (e) {}
+      window.scrollTo(0, keepY);
+      docEl.style.scrollBehavior = sbPrev;
     }
     if (opts.scroll !== false) window.scrollTo(0, 0);
     if (opts.persist !== false) { try { localStorage.setItem(BOOK_KEY, name); } catch (e) {} }
@@ -44171,7 +44353,7 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     var want = hashBook || null;
     if (!want) { try { want = localStorage.getItem(BOOK_KEY); } catch (e) {} }
     if (!want || BOOK_LIST.indexOf(want) < 0) want = BOOK_LIST[0];
-    switchBook(want, { hash: !!hashBook, scroll: false });
+    switchBook(want, { hash: !!hashBook, scroll: false, init: true });
     if (hashBook) requestAnimationFrame(scrollToHash);
   })();
   (function initKltBlocks() {
@@ -44638,6 +44820,113 @@ instance [10.22  0.   10.53  9.23] sd [0.38 0.   0.53 2.73]</code></pre>
     rdEnsureStops();
     rdUpdateResume();
   })();
+  /* ================= Hội nghị & Workshop 2027: đếm ngược ================= */
+  (function initEvents() {
+    var evRoot = $('#su-kien-2027');
+    if (!evRoot) return;
+    var cards = $$('.ev-card', evRoot);
+    var milestones = [];
+    cards.forEach(function (c) {
+      var id = c.getAttribute('data-ev-id');
+      var name = c.getAttribute('data-ev-name') || id;
+      var place = c.getAttribute('data-ev-place') || '';
+      var dl = c.getAttribute('data-ev-deadline');
+      if (dl) milestones.push({ key: id + ':dl', at: new Date(dl).getTime(), kind: 'Hạn gửi bài', name: name, label: c.getAttribute('data-ev-dl-lab') || '', place: place });
+      milestones.push({ key: id + ':start', at: new Date(c.getAttribute('data-ev-start')).getTime(), kind: 'Khai mạc', name: name, label: c.getAttribute('data-ev-when') || '', place: place });
+    });
+    milestones.sort(function (a, b) { return a.at - b.at; });
+
+    var heroTitle = $('#ev-hero-title'), heroWhen = $('#ev-hero-when');
+    var heroD = $('#ev-hero-d'), heroH = $('#ev-hero-h'), heroM = $('#ev-hero-m'), heroS = $('#ev-hero-s');
+    var notice = $('#ev-notice'), noticeTxt = $('#ev-notice-txt'), noticeX = $('#ev-notice-x');
+    var sideTxt = $('#ev-side-txt'), sideBtn = $('#ev-side');
+    var URGENT_MS = 7 * 86400000;
+    var curKey = '';
+
+    function evTwo(n) { return n < 10 ? '0' + n : '' + n; }
+    function evParts(msLeft) {
+      var s = Math.max(0, Math.floor(msLeft / 1000));
+      return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
+    }
+    function evFmt(msLeft) { var p = evParts(msLeft); return (p.d > 0 ? p.d + ' ngày ' : '') + evTwo(p.h) + ':' + evTwo(p.m) + ':' + evTwo(p.s); }
+    function evShort(msLeft) { var p = evParts(msLeft); return p.d > 0 ? p.d + ' ngày' : evTwo(p.h) + ':' + evTwo(p.m) + ':' + evTwo(p.s); }
+    function evState(card, badge, cls, txt) {
+      card.setAttribute('data-state', cls);
+      if (badge) { badge.className = 'ev-state ' + cls; badge.textContent = txt; }
+    }
+    function evHideNotice() { if (notice) { notice.hidden = true; notice.setAttribute('hidden', ''); } }
+
+    function evTick() {
+      var now = Date.now();
+      cards.forEach(function (c) {
+        var st = new Date(c.getAttribute('data-ev-start')).getTime();
+        var en = new Date(c.getAttribute('data-ev-end')).getTime();
+        var dl = c.getAttribute('data-ev-deadline') ? new Date(c.getAttribute('data-ev-deadline')).getTime() : 0;
+        var badge = $('[data-ev-state]', c);
+        if (now > en) evState(c, badge, 'past', 'Đã kết thúc');
+        else if (now >= st) evState(c, badge, 'live', 'Đang diễn ra');
+        else if (dl && now < dl && dl - now <= URGENT_MS) evState(c, badge, 'urgent', 'Sắp hết hạn gửi bài');
+        else evState(c, badge, 'soon', 'Sắp diễn ra');
+        var dlrow = $('[data-ev-dlrow]', c), dlcd = $('[data-ev-dlcd]', c);
+        if (dlrow && dlcd) {
+          if (now < dl) { dlcd.textContent = 'còn ' + evFmt(dl - now); dlrow.className = 'ev-row' + (dl - now <= URGENT_MS ? ' urgent' : ''); }
+          else { dlcd.textContent = 'đã qua'; dlrow.className = 'ev-row past'; }
+        }
+        var stcd = $('[data-ev-stcd]', c);
+        if (stcd) {
+          if (now > en) { stcd.textContent = 'đã kết thúc'; stcd.className = 'ev-cd pastcd'; }
+          else if (now >= st) { stcd.textContent = 'đang diễn ra'; stcd.className = 'ev-cd livecd'; }
+          else { stcd.textContent = 'còn ' + evFmt(st - now); stcd.className = 'ev-cd'; }
+        }
+      });
+
+      var next = null;
+      for (var i = 0; i < milestones.length; i++) { if (milestones[i].at > now) { next = milestones[i]; break; } }
+      if (next) {
+        var rem = next.at - now, p = evParts(rem);
+        curKey = next.key;
+        if (heroTitle) heroTitle.textContent = next.kind + ' · ' + next.name;
+        if (heroWhen) heroWhen.textContent = next.label + (next.place ? ' · ' + next.place : '');
+        if (heroD) heroD.textContent = '' + p.d;
+        if (heroH) heroH.textContent = evTwo(p.h);
+        if (heroM) heroM.textContent = evTwo(p.m);
+        if (heroS) heroS.textContent = evTwo(p.s);
+        if (notice && noticeTxt) {
+          var dismissed = '';
+          try { dismissed = localStorage.getItem('flwr-ev-notice') || ''; } catch (e) {}
+          if (dismissed === next.key) evHideNotice();
+          else {
+            noticeTxt.textContent = next.kind + ' ' + next.name + ' — còn ' + evFmt(rem);
+            notice.hidden = false;
+            notice.removeAttribute('hidden');
+          }
+        }
+        if (sideTxt) sideTxt.textContent = (next.kind === 'Hạn gửi bài' ? 'Gửi bài ' : 'Khai mạc ') + next.name + ' · còn ' + evShort(rem);
+      } else {
+        curKey = '';
+        if (heroTitle) heroTitle.textContent = 'Các mốc năm 2027 đã qua';
+        if (heroWhen) heroWhen.textContent = 'Xem lịch và nguồn bên dưới.';
+        if (heroD) heroD.textContent = '0';
+        if (heroH) heroH.textContent = '00';
+        if (heroM) heroM.textContent = '00';
+        if (heroS) heroS.textContent = '00';
+        evHideNotice();
+        if (sideTxt) sideTxt.textContent = 'Hết mốc 2027 · xem lịch';
+      }
+    }
+
+    if (noticeX) noticeX.addEventListener('click', function () {
+      try { if (curKey) localStorage.setItem('flwr-ev-notice', curKey); } catch (e) {}
+      evHideNotice();
+    });
+    if (sideBtn) sideBtn.addEventListener('click', function () {
+      closeSidebar();
+      goHash('su-kien-2027');
+    });
+    evTick();
+    setInterval(evTick, 1000);
+  })();
+
   redrawAll();
   updateScrollUI();
   filterTOC();
